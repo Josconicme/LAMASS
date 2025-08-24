@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* Basic Options */
+    "target": "ES2020",                     /* Modern JS output */
+    "lib": ["DOM", "DOM.Iterable", "ES2020"], /* Include browser + modern features */
+    "jsx": "react-jsx",                     /* React 17+ JSX transform */
+    "module": "ESNext",
+    "moduleResolution": "Node",
+
+    /* Strictness */
+    "strict": true,                         /* Enable all strict checks */
+    "forceConsistentCasingInFileNames": true,
+
+    /* Paths and Resolution */
+    "baseUrl": "src",                       /* So you can import like 'components/... */
+    "paths": {
+      "@components/*": ["components/*"],
+      "@modules/*": ["modules/*"],
+      "@context/*": ["context/*"],
+      "@api/*": ["api/*"]
+    },
+
+    /* Emit */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,                   /* Skip type-checking node_modules */
+
+    /* Output */
+    "outDir": "build"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "build"]
+}

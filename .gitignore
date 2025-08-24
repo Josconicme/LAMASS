@@ -1,0 +1,70 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# VS Code settings
+.vscode/
+*.code-workspace
+
+# PyCharm settings
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# dotenv
+.env
+.env.*
+
+# SQLite / local DB files
+*.db
+*.sqlite3
+
+# Exported files or generated data
+exports/
+*.nii
+*.nii.gz
+*.csv
+*.json
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# MyPy / type hints cache
+.mypy_cache/
+.dmypy.json
+
+# Pytest cache
+.pytest_cache/

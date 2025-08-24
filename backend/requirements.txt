@@ -1,0 +1,32 @@
+# Core web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+
+# Database (MongoDB async driver)
+motor==3.5.1
+pymongo==4.7.3
+
+# Data models and validation
+pydantic==2.9.2
+pydantic-settings==2.6.0
+
+# File upload & handling
+python-multipart==0.0.9
+
+# Scientific stack (mass spectrometry computations, processing)
+numpy==2.1.1
+scipy==1.14.1
+pandas==2.2.3
+scikit-learn==1.5.2
+
+# Visualization / reports (optional if backend needs to export plots)
+matplotlib==3.9.2
+plotly==5.24.1
+
+# Task scheduling / background jobs (optional)
+celery==5.4.0
+redis==5.1.0
+
+# Utilities
+python-dotenv==1.0.1
+loguru==0.7.2
