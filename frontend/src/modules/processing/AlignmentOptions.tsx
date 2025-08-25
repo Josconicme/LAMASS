@@ -1,4 +1,5 @@
 // frontend/src/modules/processing/AlignmentOptions.tsx
+
 import React, { useState } from "react";
 import { Card, Form, Row, Col, Button } from "react-bootstrap";
 import apiClient from "../../api/client";
@@ -16,8 +17,13 @@ const AlignmentOptions: React.FC<AlignmentOptionsProps> = ({ onRunAlignment }) =
     useInternalStd: false,
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, type, value, checked } = e.target;
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const target = e.target;
+    const { name, type, value } = target;
+    
+    // Type guard for checkbox elements
+    const checked = type === "checkbox" ? (target as HTMLInputElement).checked : false;
+    
     setOptions({
       ...options,
       [name]: type === "checkbox" ? checked : value,
@@ -51,7 +57,7 @@ const AlignmentOptions: React.FC<AlignmentOptionsProps> = ({ onRunAlignment }) =
                   step="0.01"
                   name="rtTolerance"
                   value={options.rtTolerance}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                 />
               </Form.Group>
             </Col>
@@ -63,7 +69,7 @@ const AlignmentOptions: React.FC<AlignmentOptionsProps> = ({ onRunAlignment }) =
                   step="0.001"
                   name="ms1Tolerance"
                   value={options.ms1Tolerance}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                 />
               </Form.Group>
             </Col>
@@ -78,7 +84,7 @@ const AlignmentOptions: React.FC<AlignmentOptionsProps> = ({ onRunAlignment }) =
                   step="0.001"
                   name="ms2Tolerance"
                   value={options.ms2Tolerance}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                 />
               </Form.Group>
             </Col>
@@ -88,7 +94,7 @@ const AlignmentOptions: React.FC<AlignmentOptionsProps> = ({ onRunAlignment }) =
                 <Form.Select
                   name="alignmentMethod"
                   value={options.alignmentMethod}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                 >
                   <option value="linear">Linear</option>
                   <option value="lowess">LOWESS</option>

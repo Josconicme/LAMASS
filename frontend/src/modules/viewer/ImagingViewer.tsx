@@ -65,11 +65,19 @@ const ImagingViewer: React.FC = () => {
               },
             ]}
             layout={{
-              title: `Ion Image (m/z ${imagingData.mz.toFixed(2)})`,
+              title: {
+                text: `Ion Image (m/z ${imagingData.mz.toFixed(2)})`,  // FIX: Wrap in object
+                font: { size: 16 }
+              },
               autosize: true,
               margin: { l: 40, r: 40, t: 40, b: 40 },
-              xaxis: { title: "X pixels" },
-              yaxis: { title: "Y pixels", autorange: "reversed" }, // flip axis to mimic image
+              xaxis: {
+                title: { text: "X pixels" }  // FIX: Wrap in object
+              },
+              yaxis: {
+                title: { text: "Y pixels" },  // FIX: Wrap in object
+                autorange: "reversed"
+              },
             }}
             config={{
               responsive: true,

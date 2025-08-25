@@ -1,3 +1,4 @@
+// frontend/src/modules/core/ProjectManager.tsx
 import React, { useEffect, useState } from "react";
 import {
   Button,
@@ -10,6 +11,7 @@ import {
   Col,
 } from "react-bootstrap";
 import apiClient from "../../api/client";
+import { ProjectManagerProps } from "../../types/ComponentInterfaces";
 
 interface Project {
   id: string;
@@ -17,10 +19,6 @@ interface Project {
   path: string;
   created_at: string;
   type: string;
-}
-
-interface ProjectManagerProps {
-  setCurrentView: (view: string) => void;
 }
 
 const ProjectManager: React.FC<ProjectManagerProps> = ({ setCurrentView }) => {
@@ -93,10 +91,10 @@ const ProjectManager: React.FC<ProjectManagerProps> = ({ setCurrentView }) => {
         </Col>
         <Col className="text-end">
           <Button variant="primary" onClick={() => setShowNewModal(true)}>
-            ➕ New Project
+            New Project
           </Button>
           <Form.Label className="btn btn-outline-secondary ms-2 mb-0">
-            📂 Upload Project
+            Upload Project
             <Form.Control
               type="file"
               hidden

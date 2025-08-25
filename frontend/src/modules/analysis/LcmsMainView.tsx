@@ -1,3 +1,4 @@
+// frontend/src/modules/analysis/LcmsMainView.tsx
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col, Button, Card, Table, Spinner } from "react-bootstrap";
 import apiClient from "../../api/client";

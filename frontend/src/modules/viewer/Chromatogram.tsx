@@ -4,8 +4,9 @@ import Plot from "react-plotly.js";
 import apiClient from "../../api/client";
 
 interface ChromatogramProps {
-  projectId: string;
-  sampleId: string;
+  projectId?: string;
+  sampleId?: string;
+  peakId?: string;  // ADD this prop to fix the error
 }
 
 /**
@@ -13,7 +14,11 @@ interface ChromatogramProps {
  * Displays intensity vs retention time (RT)
  * Replicates the WPF/OxyPlot chromatogram from MSDIAL
  */
-const Chromatogram: React.FC<ChromatogramProps> = ({ projectId, sampleId }) => {
+const Chromatogram: React.FC<ChromatogramProps> = ({ 
+  projectId, 
+  sampleId, 
+  peakId  // ADD this to destructuring
+}) => {
   const [rt, setRt] = useState<number[]>([]);
   const [intensity, setIntensity] = useState<number[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -22,10 +27,23 @@ const Chromatogram: React.FC<ChromatogramProps> = ({ projectId, sampleId }) => {
     const fetchChromatogram = async () => {
       try {
         setLoading(true);
+        
+        let endpoint: string;
+        // If peakId is provided, fetch chromatogram for that peak
+        if (peakId) {
+          endpoint = `/analysis/chromatogram/peak/${peakId}`;
+        } else if (projectId && sampleId) {
+          endpoint = `/analysis/${projectId}/chromatogram/${sampleId}`;
+        } else {
+          console.error("Either peakId or (projectId + sampleId) must be provided");
+          setLoading(false);
+          return;
+        }
+
         const data = await apiClient.get<{
           rt: number[];
           intensity: number[];
-        }>(`/analysis/${projectId}/chromatogram/${sampleId}`);
+        }>(endpoint);
 
         setRt(data.rt);
         setIntensity(data.intensity);
@@ -36,8 +54,11 @@ const Chromatogram: React.FC<ChromatogramProps> = ({ projectId, sampleId }) => {
       }
     };
 
-    fetchChromatogram();
-  }, [projectId, sampleId]);
+    // Only fetch if we have the required props
+    if (peakId || (projectId && sampleId)) {
+      fetchChromatogram();
+    }
+  }, [projectId, sampleId, peakId]); // ADD peakId to dependency array
 
   if (loading) {
     return <div>Loading chromatogram...</div>;
@@ -57,9 +78,16 @@ const Chromatogram: React.FC<ChromatogramProps> = ({ projectId, sampleId }) => {
           },
         ]}
         layout={{
-          title: "Chromatogram",
-          xaxis: { title: "Retention Time (min)" },
-          yaxis: { title: "Intensity" },
+          title: {
+            text: "Chromatogram",
+            font: { size: 16 }
+          },
+          xaxis: { 
+            title: { text: "Retention Time (min)" }
+          },
+          yaxis: { 
+            title: { text: "Intensity" }
+          },
           margin: { l: 60, r: 30, t: 40, b: 50 },
           autosize: true,
         }}

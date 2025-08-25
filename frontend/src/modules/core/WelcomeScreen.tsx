@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Row, Col, Button, Card, Image, ListGroup, Spinner } from "react-bootstrap";
 import apiClient from "../../api/client";
+import { WelcomeScreenProps } from "../../types/ComponentInterfaces";
 
 interface Project {
   id: string;
@@ -11,11 +12,7 @@ interface Project {
   type: string;
 }
 
-interface Props {
-  setCurrentView: (view: string) => void;
-}
-
-const WelcomeScreen: React.FC<Props> = ({ setCurrentView }) => {
+const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ setCurrentView }) => {
   const [recentProjects, setRecentProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
