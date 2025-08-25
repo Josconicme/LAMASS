@@ -1,6 +1,7 @@
 // frontend/src/modules/analysis/AnalysisView.tsx
 import React from "react";
 import { Tabs, Tab } from "react-bootstrap";
+import { AnalysisViewProps } from "../../types/ComponentInterfaces";
 
 import DimsMainView from "./DimsMainView";
 import LcmsMainView from "./LcmsMainView";
@@ -8,10 +9,6 @@ import ImmsMainView from "./ImmsMainView";
 import LcimmsMainView from "./LcimmsMainView";
 import GcmsMainView from "./GcmsMainView";
 import ImagingMainView from "./ImagingMainView";
-
-interface AnalysisViewProps {
-  analysisType: string; // e.g. "lcms", "gcms", "dims"
-}
 
 /**
  * AnalysisView replicates the main analysis window of MSDIAL
@@ -21,7 +18,7 @@ const AnalysisView: React.FC<AnalysisViewProps> = ({ analysisType }) => {
   return (
     <div className="analysis-view p-3">
       <Tabs
-        defaultActiveKey={analysisType}
+        defaultActiveKey={analysisType || "lcms"}
         id="analysis-tabs"
         className="mb-3"
         justify

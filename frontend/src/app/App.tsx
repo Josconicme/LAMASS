@@ -22,18 +22,32 @@ const App: React.FC = () => {
 
   return (
     <AnalysisProvider>
-      <Router>
+      <Router
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true
+        }}
+      >
         <Container fluid className="msdial-app p-0">
           <MainWindow currentView={currentView} setCurrentView={setCurrentView}>
             <Routes>
               {/* Landing page */}
-              <Route path="/" element={<WelcomeScreen setCurrentView={setCurrentView} />} />
+              <Route 
+                path="/" 
+                element={<WelcomeScreen setCurrentView={setCurrentView} />} 
+              />
 
               {/* Core modules */}
-              <Route path="/projects" element={<ProjectManager />} />
+              <Route 
+                path="/projects" 
+                element={<ProjectManager setCurrentView={setCurrentView} />} 
+              />
 
               {/* Analysis (LCMS, DIMS, GCMS, etc.) */}
-              <Route path="/analysis/*" element={<AnalysisView analysisType={currentView} />} />
+              <Route 
+                path="/analysis/*" 
+                element={<AnalysisView analysisType={currentView} />} 
+              />
 
               {/* Settings */}
               <Route path="/settings" element={<Preferences />} />

@@ -1,4 +1,5 @@
 // frontend/src/modules/processing/PeakDetection.tsx
+
 import React, { useState } from "react";
 import { Card, Form, Row, Col, Button, InputGroup } from "react-bootstrap";
 import apiClient from "../../api/client";
@@ -22,9 +23,14 @@ const PeakDetection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value, type, checked } = e.target;
+    const target = e.target;
+    const { name, value, type } = target;
+    
+    // Type guard for checkbox elements
+    const checked = type === "checkbox" ? (target as HTMLInputElement).checked : false;
+    
     setParameters((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
@@ -63,7 +69,7 @@ const PeakDetection: React.FC = () => {
                   type="number"
                   name="minimumPeakHeight"
                   value={parameters.minimumPeakHeight}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                   min={0}
                 />
                 <InputGroup.Text>intensity</InputGroup.Text>
@@ -81,7 +87,7 @@ const PeakDetection: React.FC = () => {
                 type="number"
                 name="signalToNoiseThreshold"
                 value={parameters.signalToNoiseThreshold}
-                onChange={handleChange}
+                onChange={handleChange as any}
                 min={1}
               />
             </Col>
@@ -96,7 +102,7 @@ const PeakDetection: React.FC = () => {
               <Form.Select
                 name="smoothingMethod"
                 value={parameters.smoothingMethod}
-                onChange={handleChange}
+                onChange={handleChange as any}
               >
                 <option value="moving_average">Moving Average</option>
                 <option value="savitzky_golay">Savitzky-Golay</option>
@@ -116,7 +122,7 @@ const PeakDetection: React.FC = () => {
                   type="number"
                   name="smoothingLevel"
                   value={parameters.smoothingLevel}
-                  onChange={handleChange}
+                  onChange={handleChange as any}
                   min={1}
                   max={15}
                 />
@@ -134,7 +140,7 @@ const PeakDetection: React.FC = () => {
                 type="number"
                 name="minimumPeakWidth"
                 value={parameters.minimumPeakWidth}
-                onChange={handleChange}
+                onChange={handleChange as any}
                 min={1}
               />
             </Col>
@@ -148,7 +154,6 @@ const PeakDetection: React.FC = () => {
                 name="detectNegativePeaks"
                 checked={parameters.detectNegativePeaks}
                 onChange={handleChange}
-                label="Detect Negative Peaks"
               />
             </Col>
           </Form.Group>

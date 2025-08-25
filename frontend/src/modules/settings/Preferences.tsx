@@ -32,9 +32,14 @@ const Preferences: React.FC = () => {
   const [saved, setSaved] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value, type, checked } = e.target;
+    const target = e.target;
+    const { name, value, type } = target;
+
+    // Type guard for checkbox elements
+    const checked = type === "checkbox" ? (target as HTMLInputElement).checked : false;
+
     setPrefs({
       ...prefs,
       [name]: type === "checkbox" ? checked : value,
@@ -86,7 +91,7 @@ const Preferences: React.FC = () => {
                           <Form.Select
                             name="theme"
                             value={prefs.theme}
-                            onChange={handleChange}
+                            onChange={handleChange as any}
                           >
                             <option value="light">Light</option>
                             <option value="dark">Dark</option>
@@ -158,7 +163,7 @@ const Preferences: React.FC = () => {
                             type="text"
                             name="saveDirectory"
                             value={prefs.saveDirectory}
-                            onChange={handleChange}
+                            onChange={handleChange as any}
                             placeholder="e.g. /home/user/msdial_projects"
                           />
                         </Col>

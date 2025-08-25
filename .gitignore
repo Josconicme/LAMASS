@@ -68,3 +68,5 @@ htmlcov/
 
 # Pytest cache
 .pytest_cache/
+
+frontend/node_modules/

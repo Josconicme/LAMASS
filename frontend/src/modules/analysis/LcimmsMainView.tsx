@@ -1,8 +1,10 @@
+// frontend/src/modules/analysis/LcimmsMainView.tsx
 import React, { useEffect, useState } from "react";
 import { Row, Col, Card, Table, Spinner, Button } from "react-bootstrap";
 import apiClient from "../../api/client";
 import Spectrum from "../viewer/Spectrum";
 import Chromatogram from "../viewer/Chromatogram";
+import { SpectrumPeak } from "../../types/ComponentInterfaces";
 
 // Types for LC-IM-MS data
 interface Peak {
@@ -26,8 +28,9 @@ interface ChromatogramData {
 const LcimmsMainView: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [peaks, setPeaks] = useState<Peak[]>([]);
-  const [spectrum, setSpectrum] = useState<SpectrumData | null>(null);
+  const [spectrum, setSpectrum] = useState<SpectrumPeak[] | null>(null);
   const [chromatogram, setChromatogram] = useState<ChromatogramData | null>(null);
+  const [selectedPeakId, setSelectedPeakId] = useState<string>("");
 
   // Fetch peaks from backend
   const fetchPeaks = async () => {
@@ -46,7 +49,15 @@ const LcimmsMainView: React.FC = () => {
   const fetchSpectrum = async (peakId: string) => {
     try {
       const data = await apiClient.get<SpectrumData>(`/analysis/lcimms/peaks/${peakId}/spectrum`);
-      setSpectrum(data);
+      
+      // Convert SpectrumData to SpectrumPeak[] format
+      const spectrumPeaks: SpectrumPeak[] = data.mz.map((mz, index) => ({
+        mz: mz,
+        intensity: data.intensity[index],
+        annotation: `Peak ${index + 1}`
+      }));
+      
+      setSpectrum(spectrumPeaks);
     } catch (error) {
       console.error("Failed to load spectrum", error);
     }
@@ -65,6 +76,12 @@ const LcimmsMainView: React.FC = () => {
   useEffect(() => {
     fetchPeaks();
   }, []);
+
+  const handlePeakClick = (peakId: string) => {
+    setSelectedPeakId(peakId);
+    fetchSpectrum(peakId);
+    fetchChromatogram(peakId);
+  };
 
   return (
     <div className="lcimms-main-view p-3">
@@ -101,7 +118,10 @@ const LcimmsMainView: React.FC = () => {
             <Card.Header>Chromatogram Viewer</Card.Header>
             <Card.Body>
               {chromatogram ? (
-                <Chromatogram data={chromatogram} />
+                <Chromatogram 
+                  projectId="lcimms-project"
+                  sampleId={selectedPeakId || "default-sample"}
+                />
               ) : (
                 <p className="text-muted">Select a peak to view chromatogram</p>
               )}
@@ -132,11 +152,9 @@ const LcimmsMainView: React.FC = () => {
                     {peaks.map((peak) => (
                       <tr
                         key={peak.id}
-                        onClick={() => {
-                          fetchSpectrum(peak.id);
-                          fetchChromatogram(peak.id);
-                        }}
+                        onClick={() => handlePeakClick(peak.id)}
                         style={{ cursor: "pointer" }}
+                        className={selectedPeakId === peak.id ? "table-active" : ""}
                       >
                         <td>{peak.rt.toFixed(2)}</td>
                         <td>{peak.drift.toFixed(2)}</td>

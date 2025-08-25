@@ -1,6 +1,8 @@
+// frontend/src/modules/core/RecentProjects.tsx
 import React, { useEffect, useState } from "react";
 import { Card, ListGroup, Button, Spinner } from "react-bootstrap";
 import apiClient from "../../api/client";
+import { RecentProjectsProps } from "../../types/ComponentInterfaces";
 
 interface Project {
   id: string;
@@ -8,10 +10,6 @@ interface Project {
   path: string;
   created_at: string;
   type: string;
-}
-
-interface RecentProjectsProps {
-  setCurrentView: (view: string) => void;
 }
 
 const RecentProjects: React.FC<RecentProjectsProps> = ({ setCurrentView }) => {

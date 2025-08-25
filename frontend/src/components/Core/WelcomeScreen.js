@@ -1,3 +1,4 @@
+// frontend/src/components/core/WelcomeScreen.js
 import React from "react";
 import { Row, Col, Button, Image, Card } from "react-bootstrap";
 import RecentProjects from "./RecentProjects";

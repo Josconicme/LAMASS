@@ -1,3 +1,4 @@
+// frontend/src/modules/analysis/ImmsMainView.tsx
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col, Card, Table, Button, Form } from "react-bootstrap";
 import Plot from "react-plotly.js";
@@ -125,11 +126,16 @@ const ImmsMainView: React.FC = () => {
                     },
                   ]}
                   layout={{
-                    title: `Spectrum of Peak ${selectedPeak.id} (m/z ${selectedPeak.mz.toFixed(
-                      4
-                    )})`,
-                    xaxis: { title: "m/z" },
-                    yaxis: { title: "Intensity" },
+                    title: {
+                      text: `Spectrum of Peak ${selectedPeak.id} (m/z ${selectedPeak.mz.toFixed(4)})`,
+                      font: { size: 16 }
+                    },
+                    xaxis: {
+                      title: { text: "m/z" }
+                    },
+                    yaxis: {
+                      title: { text: "Intensity" }
+                    },
                     margin: { t: 50, l: 50, r: 20, b: 50 },
                   }}
                   style={{ width: "100%", height: "100%" }}
